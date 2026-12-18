@@ -703,6 +703,40 @@ img {
   margin-bottom: 6px;
 }
 
+/* Ikon Kalender Mini Custom (26 Des) */
+.calendar-badge {
+  display: inline-flex;
+  flex-direction: column;
+  width: 52px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 4px 10px rgba(110, 31, 45, 0.14);
+  margin: 0 auto 8px;
+  line-height: 1;
+}
+
+.cal-month {
+  background: var(--maroon);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 4px 0;
+  text-align: center;
+}
+
+.cal-day {
+  background: var(--ivory);
+  color: var(--maroon);
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  padding: 5px 0 6px;
+  text-align: center;
+}
+
 .event-item h3,
 .address-box h3 {
   font-family: var(--font-serif);
@@ -981,38 +1015,4 @@ img {
   .name-ribbon-wrap {
     padding: 8px 14px;
   }
-
-  /* Ikon Kalender Mini Custom (26 Des) */
-.calendar-badge {
-  display: inline-flex;
-  flex-direction: column;
-  width: 52px;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1.5px solid var(--gold);
-  box-shadow: 0 4px 10px rgba(110, 31, 45, 0.14);
-  margin: 0 auto 8px;
-  line-height: 1;
-}
-
-.cal-month {
-  background: var(--maroon);
-  color: var(--white);
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  padding: 4px 0;
-  text-align: center;
-}
-
-.cal-day {
-  background: var(--ivory);
-  color: var(--maroon);
-  font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 700;
-  padding: 5px 0 6px;
-  text-align: center;
-}
 }
