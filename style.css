@@ -1,0 +1,984 @@
+/* =========================================================
+   VARIABEL TEMA & RESET
+   ========================================================= */
+:root {
+  --cream: #fcf7f0;
+  --cream-dark: #f4e8dc;
+  --ivory: #fffdf9;
+  --soft-pink: #f5d0da;
+  --pink-accent: #e09ab0;
+  --maroon: #6e1f2d;
+  --maroon-dark: #4f141f;
+  --gold: #c89b2d;
+  --gold-light: #e7c96b;
+  --white: #ffffff;
+  --text-body: #4a3538;
+
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Poppins", sans-serif;
+
+  --shadow-soft: 0 18px 45px rgba(110, 31, 45, 0.12);
+  --shadow-card: 0 12px 32px rgba(110, 31, 45, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(245, 208, 218, 0.55) 0%, transparent 32%),
+    radial-gradient(circle at 88% 82%, rgba(245, 208, 218, 0.5) 0%, transparent 34%),
+    radial-gradient(circle at 80% 15%, rgba(231, 201, 107, 0.16) 0%, transparent 28%),
+    radial-gradient(circle at 20% 80%, rgba(231, 201, 107, 0.14) 0%, transparent 28%);
+  color: var(--text-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   KELOPAK BUNGA BERGERAK
+   ========================================================= */
+#petals-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  background: radial-gradient(circle at 30% 30%, #ffe6ed, #efb2c3);
+  border-radius: 65% 35% 60% 40% / 60% 40% 60% 40%;
+  opacity: 0.7;
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-30px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(110vh) translateX(60px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   HALAMAN PEMBUKA: AMPLOP UNDANGAN DIGITAL
+   ========================================================= */
+.envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(245, 208, 218, 0.65), transparent 40%),
+    radial-gradient(circle at 80% 85%, rgba(245, 208, 218, 0.6), transparent 40%),
+    linear-gradient(160deg, #fffaf4 0%, #f8ece2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s ease;
+}
+
+.envelope-screen.fade-out {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.corner-floral {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.corner-floral.top-left {
+  top: 0;
+  left: 0;
+}
+
+.corner-floral.bottom-right {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+}
+
+.envelope-wrapper {
+  text-align: center;
+  width: 100%;
+  max-width: 440px;
+  z-index: 2;
+}
+
+.invited-badge {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+}
+
+/* Amplop 3D */
+.envelope {
+  position: relative;
+  width: 310px;
+  height: 205px;
+  margin: 0 auto 28px;
+  perspective: 900px;
+  filter: drop-shadow(0 18px 28px rgba(110, 31, 45, 0.16));
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #f3e4d8 0%, #ead6c6 100%);
+  border-radius: 10px;
+  border: 1px solid rgba(200, 155, 45, 0.4);
+}
+
+.envelope-letter {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  height: 180px;
+  background: var(--ivory);
+  border-radius: 8px;
+  border: 1.5px solid var(--gold-light);
+  padding: 14px;
+  z-index: 2;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(110, 31, 45, 0.1);
+}
+
+.letter-inner {
+  border: 1px dashed rgba(200, 155, 45, 0.55);
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.gold-cross-mini {
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-bottom: 2px;
+}
+
+.letter-event {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--maroon);
+  line-height: 1.25;
+}
+
+.letter-name {
+  font-family: var(--font-script);
+  font-size: 1.55rem;
+  color: var(--maroon);
+  line-height: 1.1;
+  margin: 4px 0;
+}
+
+.letter-date {
+  font-size: 0.72rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.envelope-front-left {
+  position: absolute;
+  inset: 0;
+  background: #fdf6ee;
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  border-radius: 10px 0 0 10px;
+  z-index: 3;
+}
+
+.envelope-front-right {
+  position: absolute;
+  inset: 0;
+  background: #f9ede2;
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  border-radius: 0 10px 10px 0;
+  z-index: 3;
+}
+
+.envelope-front-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fffaf4 0%, #f5e5d8 100%);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  border-radius: 0 0 10px 10px;
+  z-index: 4;
+  border-bottom: 1px solid rgba(200, 155, 45, 0.35);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 118px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f4e2d5 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 5;
+  border-top: 1px solid rgba(200, 155, 45, 0.4);
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.seal-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+  border: 2px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(110, 31, 45, 0.3);
+}
+
+.seal-circle span {
+  font-family: var(--font-serif);
+  color: var(--gold-light);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+}
+
+.seal-ribbon {
+  width: 28px;
+  height: 10px;
+  background: var(--soft-pink);
+  border: 1px solid var(--pink-accent);
+  position: absolute;
+  top: 17px;
+  z-index: -1;
+}
+
+.seal-ribbon.left {
+  left: -20px;
+  transform: rotate(12deg);
+  border-radius: 4px 0 0 4px;
+}
+
+.seal-ribbon.right {
+  right: -20px;
+  transform: rotate(-12deg);
+  border-radius: 0 4px 4px 0;
+}
+
+.envelope.is-open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.is-open .envelope-seal {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.6);
+}
+
+.envelope.is-open .envelope-letter {
+  transform: translateY(-92px) scale(1.03);
+  z-index: 4;
+}
+
+.cover-name {
+  font-family: var(--font-script);
+  font-size: clamp(2.1rem, 7vw, 2.75rem);
+  color: var(--maroon);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.cover-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--text-body);
+  margin: 6px 0 22px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-light);
+  background: linear-gradient(135deg, var(--maroon) 0%, #8c2a3c 100%);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(110, 31, 45, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(110, 31, 45, 0.32);
+  filter: brightness(1.06);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   HALAMAN UTAMA UNDANGAN
+   ========================================================= */
+.main-invitation {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 16px 64px;
+}
+
+.section {
+  margin-bottom: 28px;
+}
+
+.card-frame {
+  position: relative;
+  background:
+    radial-gradient(circle at 10% 8%, rgba(245, 208, 218, 0.38), transparent 36%),
+    radial-gradient(circle at 90% 92%, rgba(245, 208, 218, 0.34), transparent 36%),
+    var(--ivory);
+  border-radius: 26px;
+  padding: 42px 26px;
+  text-align: center;
+  border: 1.5px solid rgba(200, 155, 45, 0.48);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.card-frame::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 18px;
+  border: 1px dashed rgba(224, 154, 176, 0.58);
+  pointer-events: none;
+}
+
+/* Ornamen Bunga Sudut di dalam Kartu */
+.card-floral-corner {
+  position: absolute;
+  width: 155px;
+  height: 155px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.92;
+}
+
+.card-floral-corner.top-left {
+  top: 0;
+  left: 0;
+}
+
+.card-floral-corner.top-right {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.card-floral-corner.bottom-right {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+}
+
+.card-floral-corner.bottom-left {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+/* Pastikan teks & konten selalu di atas ornamen sudut */
+.card-frame > *:not(.card-floral-corner) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Reveal Scroll Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero Section */
+.top-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.glow-cross-wrap {
+  padding: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 201, 107, 0.32) 0%, transparent 72%);
+}
+
+.cross-svg {
+  width: 40px;
+  height: 48px;
+  filter: drop-shadow(0 0 8px rgba(231, 201, 107, 0.6));
+}
+
+.dove-icon {
+  font-size: 1.7rem;
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+.dove-icon.flip {
+  transform: scaleX(-1);
+  animation-delay: 1.2s;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.section-eyebrow {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.opening-text {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  max-width: 520px;
+  margin: 0 auto 28px;
+  color: var(--text-body);
+  font-style: italic;
+}
+
+/* Bingkai Foto Floral Raneyva + Mahkota & Bunga */
+.photo-floral-frame {
+  position: relative;
+  width: 245px;
+  height: 245px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floral-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 2px dashed var(--gold);
+  background: radial-gradient(circle, rgba(245, 208, 218, 0.5) 0%, transparent 72%);
+  animation: slowSpin 38s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.photo-wrapper {
+  position: relative;
+  width: 225px;
+  height: 225px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid var(--white);
+  box-shadow: 0 12px 30px rgba(110, 31, 45, 0.18), 0 0 0 4px var(--soft-pink);
+  z-index: 2;
+}
+
+.child-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.decor-float {
+  position: absolute;
+  font-size: 1.85rem;
+  z-index: 3;
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.decor-crown {
+  top: -16px;
+  left: 6px;
+  transform: rotate(-16deg);
+}
+
+.decor-balloon {
+  top: -6px;
+  right: -6px;
+}
+
+.decor-flower {
+  bottom: 4px;
+  left: -8px;
+  animation-delay: 1s;
+}
+
+.decor-rose {
+  bottom: 2px;
+  right: -6px;
+  animation-delay: 0.6s;
+}
+
+/* Banner Nama Anak Maroon + Pita Pink */
+.name-ribbon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--maroon) 0%, #862638 100%);
+  border: 1.5px solid var(--gold-light);
+  border-radius: 12px;
+  padding: 10px 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 22px rgba(110, 31, 45, 0.22);
+  max-width: 100%;
+}
+
+.ribbon-bow {
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+
+.child-name {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 6.8vw, 3rem);
+  color: var(--white);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.symbol-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: rgba(245, 208, 218, 0.35);
+  border: 1px solid rgba(224, 154, 176, 0.45);
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--maroon);
+  font-weight: 500;
+}
+
+/* Informasi Acara */
+.ribbon-heading {
+  display: inline-block;
+  background: linear-gradient(135deg, #f8dbe3 0%, var(--soft-pink) 100%);
+  color: var(--maroon);
+  padding: 8px 28px;
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  border: 1px solid var(--pink-accent);
+  margin-bottom: 16px;
+}
+
+.divider-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px auto;
+  max-width: 240px;
+}
+
+.divider-gold span {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--pink-accent), transparent);
+}
+
+.divider-gold i {
+  color: var(--gold);
+  font-style: normal;
+  font-size: 1.05rem;
+}
+
+.event-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.event-item,
+.address-box {
+  background: rgba(252, 247, 240, 0.9);
+  border: 1px solid rgba(200, 155, 45, 0.32);
+  border-radius: 16px;
+  padding: 18px 14px;
+}
+
+.event-icon {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.event-item h3,
+.address-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.event-highlight {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+.event-address {
+  font-size: 0.96rem;
+  color: var(--text-body);
+  font-weight: 500;
+}
+
+.ref-bottom-icons {
+  display: flex;
+  justify-content: space-around;
+  gap: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--maroon);
+  padding-top: 4px;
+}
+
+/* Countdown Timer */
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  color: var(--maroon);
+  margin-bottom: 18px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.countdown-box {
+  background: linear-gradient(180deg, #fffaf4 0%, #fae3ea 100%);
+  border: 1.5px solid rgba(200, 155, 45, 0.45);
+  border-radius: 16px;
+  padding: 16px 8px;
+  box-shadow: 0 6px 16px rgba(110, 31, 45, 0.07);
+}
+
+.countdown-number {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 6vw, 2.5rem);
+  font-weight: 700;
+  color: var(--maroon);
+  line-height: 1.1;
+  transition: transform 0.25s ease;
+}
+
+.countdown-number.tick {
+  transform: scale(1.1);
+}
+
+.countdown-label {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-body);
+  margin-top: 4px;
+}
+
+.countdown-live {
+  background: linear-gradient(135deg, var(--maroon), #8f2d3e);
+  color: var(--white);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 18px 24px;
+  border-radius: 16px;
+  border: 1.5px solid var(--gold-light);
+}
+
+/* Google Maps */
+.maps-address {
+  font-size: 0.94rem;
+  color: var(--text-body);
+  margin-bottom: 18px;
+}
+
+.map-container {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid var(--soft-pink);
+  box-shadow: 0 10px 24px rgba(110, 31, 45, 0.1);
+  margin-bottom: 20px;
+}
+
+.map-container iframe {
+  display: block;
+  width: 100%;
+}
+
+/* Penutup & Orang Tua */
+.closing-text {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-style: italic;
+  max-width: 500px;
+  margin: 0 auto 14px;
+}
+
+.parents-eyebrow {
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.parents-banner {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--maroon) 0%, #862638 100%);
+  border: 1.5px solid var(--gold-light);
+  border-radius: 14px;
+  padding: 14px 26px;
+  box-shadow: 0 10px 20px rgba(110, 31, 45, 0.2);
+}
+
+.parents-names {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 4.2vw, 1.55rem);
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+.parents-names span {
+  font-family: var(--font-script);
+  font-size: 1.9rem;
+  color: var(--gold-light);
+  font-weight: 400;
+}
+
+.footer-note {
+  margin-top: 26px;
+  font-size: 0.78rem;
+  color: rgba(74, 53, 56, 0.7);
+}
+
+/* =========================================================
+   TOMBOL FLOATING (MUSIK & BACK TO TOP)
+   ========================================================= */
+.floating-controls {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fab-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-light);
+  background: var(--maroon);
+  color: var(--white);
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(110, 31, 45, 0.28);
+  transition: transform 0.25s ease, opacity 0.3s ease;
+}
+
+.fab-btn:hover {
+  transform: scale(1.08);
+}
+
+.music-btn.is-playing .music-icon {
+  animation: slowSpin 4s linear infinite;
+}
+
+.music-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--pink-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-btn.is-playing .music-pulse {
+  animation: pulseRing 1.8s ease-out infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.85; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+.top-btn {
+  background: var(--white);
+  color: var(--maroon);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+}
+
+.top-btn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+   ========================================================= */
+@media (max-width: 540px) {
+  .corner-floral {
+    width: 145px;
+    height: 145px;
+  }
+
+  .card-floral-corner {
+    width: 112px;
+    height: 112px;
+  }
+
+  .envelope {
+    width: 280px;
+    height: 188px;
+  }
+
+  .card-frame {
+    padding: 34px 18px;
+    border-radius: 22px;
+  }
+
+  .event-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-grid {
+    gap: 8px;
+  }
+
+  .countdown-box {
+    padding: 12px 4px;
+  }
+
+  .photo-floral-frame {
+    width: 210px;
+    height: 210px;
+  }
+
+  .photo-wrapper {
+    width: 192px;
+    height: 192px;
+  }
+
+  .name-ribbon-wrap {
+    padding: 8px 14px;
+  }
+}
